@@ -1,0 +1,60 @@
+{
+  "expo": {
+    "name": "BiteGo",
+    "slug": "bitego-app",
+    "scheme": "bitego",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FAF7F2",
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FAF7F2"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.bitego.gisapp",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "BiteGo memerlukan lokasi GPS Anda untuk menemukan restoran terdekat di sekitar kampus dan melacak pengantaran."
+      }
+    },
+    "android": {
+      "package": "com.bitego.gisapp",
+      "adaptiveIcon": {
+        "backgroundColor": "#FAF7F2",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "BiteGo memerlukan akses GPS untuk menampilkan lokasi Anda dan restoran terdekat pada peta GIS."
+        }
+      ],
+      "expo-splash-screen",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "BiteGo memerlukan akses galeri untuk mengunggah bukti pembayaran QRIS atau transfer bank.",
+          "cameraPermission": "BiteGo memerlukan akses kamera untuk memfoto bukti pembayaran."
+        }
+      ]
+    ]
+  }
+}
