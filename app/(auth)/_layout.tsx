@@ -7,8 +7,8 @@ export default function AuthLayout() {
   const session = useAuthStore((s) => s.session);
   const profile = useAuthStore((s) => s.profile);
 
-  if (session && profile) {
-    return <Redirect href={profile.role === 'admin' ? '/(admin)/stats' : '/(tabs)'} />;
+  if (session && profile && profile.role !== 'admin') {
+    return <Redirect href="/(tabs)" />;
   }
 
   return (

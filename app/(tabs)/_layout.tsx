@@ -13,7 +13,7 @@ export default function CustomerTabsLayout() {
   }
 
   if (profile?.role === 'admin') {
-    return <Redirect href="/(admin)/stats" />;
+    return <Redirect href="/(auth)/login" />;
   }
 
   return (

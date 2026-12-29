@@ -13,7 +13,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { Eye, EyeOff, Lock, Mail, ShieldCheck, User } from 'lucide-react-native';
+import { Eye, EyeOff, Lock, Mail, User } from 'lucide-react-native';
 import { Colors, Fonts, Radius, Shadows, Spacing } from '../../src/constants/theme';
 import { BiteGoLogo } from '../../src/components/BiteGoLogo';
 import { useAuthStore } from '../../src/store/useAuthStore';
@@ -40,20 +40,20 @@ export default function LoginScreen() {
     }
 
     if (res.profile?.role === 'admin') {
-      router.replace('/(admin)/stats');
-    } else {
-      router.replace('/(tabs)');
+      await useAuthStore.getState().signOut();
+      Alert.alert(
+        'Gunakan Web Admin',
+        'Aplikasi mobile BiteGo khusus untuk Pelanggan. Silakan login di Web Dashboard Admin BiteGo.',
+      );
+      return;
     }
+
+    router.replace('/(tabs)');
   };
 
   const fillDemoCustomer = () => {
     setEmail('daniel@unla.ac.id');
     setPassword('BiteGoUser123!');
-  };
-
-  const fillDemoAdmin = () => {
-    setEmail('admin@bitego.id');
-    setPassword('BiteGoAdmin123!');
   };
 
   return (
@@ -158,16 +158,7 @@ export default function LoginScreen() {
                   style={styles.demoPill}
                 >
                   <User size={15} color={Colors.warmCocoa} />
-                  <Text style={styles.demoPillText}>Pelanggan</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  activeOpacity={0.85}
-                  onPress={fillDemoAdmin}
-                  style={styles.demoPill}
-                >
-                  <ShieldCheck size={15} color={Colors.warmCocoa} />
-                  <Text style={styles.demoPillText}>Admin</Text>
+                  <Text style={styles.demoPillText}>Isi Akun Demo Pelanggan</Text>
                 </TouchableOpacity>
               </View>
             </View>

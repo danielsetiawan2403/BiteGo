@@ -11,7 +11,7 @@ export default function EntryIndex() {
   }
 
   if (profile?.role === 'admin') {
-    return <Redirect href="/(admin)/stats" />;
+    return <Redirect href="/(auth)/login" />;
   }
 
   return <Redirect href="/(tabs)" />;
